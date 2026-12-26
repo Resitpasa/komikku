@@ -30,6 +30,10 @@ data class MangaUpdate(
     // SY -->
     val filteredScanlators: List<String>? = null,
     // SY <--
+    // KMK -->
+    val isSecret: Boolean? = null,
+    val isAdultHidden: Boolean? = null,
+    // KMK <--
 )
 
 fun Manga.toMangaUpdate(): MangaUpdate {
@@ -59,5 +63,9 @@ fun Manga.toMangaUpdate(): MangaUpdate {
         version = version,
         notes = notes,
         memo = memo,
+        // KMK -->
+        isSecret = isSecret,
+        isAdultHidden = isAdultHidden,
+        // KMK <--
     )
 }

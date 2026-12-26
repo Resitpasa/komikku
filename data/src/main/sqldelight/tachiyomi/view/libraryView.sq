@@ -43,6 +43,9 @@ LEFT JOIN (
 ) AS MC
 ON MC.manga_id = M._id
 WHERE M.source <> 6969
+-- KMK -->
+AND M.is_secret = 0 AND M.is_adult_hidden = 0
+-- KMK <--
 UNION
 SELECT
     M.*,
@@ -94,7 +97,10 @@ LEFT JOIN (
     GROUP BY manga_id
 ) AS MC
 ON MC.manga_id = M._id
-WHERE M.source = 6969;
+WHERE M.source = 6969
+-- KMK -->
+AND M.is_secret = 0 AND M.is_adult_hidden = 0;
+-- KMK <--
 
 library:
 SELECT *

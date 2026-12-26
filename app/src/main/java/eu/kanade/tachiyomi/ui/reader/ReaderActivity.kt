@@ -81,9 +81,12 @@ import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.coil.TachiyomiImageDecoder
 import eu.kanade.tachiyomi.data.connections.discord.DiscordRPCService
 import eu.kanade.tachiyomi.data.connections.discord.ReaderData
+import eu.kanade.tachiyomi.data.database.models.toDomainChapter
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.databinding.ReaderActivityBinding
+import eu.kanade.tachiyomi.secret.SecretVaultCoordinator
+import eu.kanade.tachiyomi.secret.SecretVaultManager
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
@@ -277,6 +280,17 @@ class ReaderActivity : BaseActivity() {
             .filterNotNull()
             .onEach { updateViewer() }
             .launchIn(lifecycleScope)
+
+        // KMK -->
+        viewModel.state
+            .map { state ->
+                state.manga?.let { it.isSecret || it.isAdultHidden } == true ||
+                    state.currentChapter?.chapter?.toDomainChapter()?.let { it.isSecret || it.isAdultHidden } == true
+            }
+            .distinctUntilChanged()
+            .onEach { SecretVaultCoordinator.applySecureFlag(this, it) }
+            .launchIn(lifecycleScope)
+        // KMK <--
 
         viewModel.state
             .map { it.viewerChapters }
@@ -547,8 +561,18 @@ class ReaderActivity : BaseActivity() {
      * Set menu visibility again on activity resume to apply immersive mode again if needed.
      * Helps with rotations.
      */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        // KMK -->
+        SecretVaultManager.touch()
+        // KMK <--
+    }
+
     override fun onResume() {
         super.onResume()
+        // KMK -->
+        SecretVaultManager.touch()
+        // KMK <--
         viewModel.restartReadTimer()
 
         // AM (DISCORD) -->

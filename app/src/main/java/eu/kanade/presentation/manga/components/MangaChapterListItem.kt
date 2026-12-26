@@ -68,6 +68,12 @@ fun MangaChapterListItem(
     onDownloadClick: ((ChapterDownloadAction) -> Unit)?,
     onChapterSwipe: (LibraryPreferences.ChapterSwipeAction) -> Unit,
     modifier: Modifier = Modifier,
+    // KMK -->
+    chapterId: Long = -1L,
+    mangaId: Long = -1L,
+    isSecret: Boolean = false,
+    isAdultHidden: Boolean = false,
+    // KMK <--
 ) {
     // KMK -->
     val swipeBackground = MaterialTheme.colorScheme.primaryContainer
@@ -205,6 +211,12 @@ fun MangaChapterListItem(
                 downloadStateProvider = downloadStateProvider,
                 downloadProgressProvider = downloadProgressProvider,
                 onClick = { onDownloadClick?.invoke(it) },
+                // KMK -->
+                chapterId = chapterId,
+                mangaId = mangaId,
+                isSecret = isSecret,
+                isAdultHidden = isAdultHidden,
+                // KMK <--
             )
         }
     }

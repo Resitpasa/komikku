@@ -6,6 +6,7 @@ import com.hippo.unifile.UniFile
 import eu.kanade.tachiyomi.data.database.models.toDomainChapter
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.download.DownloadProvider
+import eu.kanade.tachiyomi.secret.SecretVaultManager
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
@@ -13,6 +14,7 @@ import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import mihon.core.archive.archiveReader
 import tachiyomi.domain.manga.model.Manga
 import uy.kohesive.injekt.injectLazy
+import java.io.ByteArrayInputStream
 
 /**
  * Loader used to load a chapter from the downloaded chapters.
@@ -60,6 +62,27 @@ internal class DownloadPageLoader(
     }
 
     private fun getPagesFromDirectory(): List<ReaderPage> {
+        // KMK -->
+        val domainChapter = chapter.chapter.toDomainChapter()
+        val secretChapterId = domainChapter?.id ?: chapter.chapter.id ?: -1L
+        val isSecret = domainChapter?.isSecret == true ||
+            domainChapter?.isAdultHidden == true ||
+            manga.isSecret ||
+            manga.isAdultHidden
+        if (isSecret && secretChapterId >= 0) {
+            val count = SecretVaultManager.pageCount(manga.id, secretChapterId)
+            if (count > 0) {
+                return (0 until count).map { index ->
+                    ReaderPage(index, "", null) {
+                        ByteArrayInputStream(
+                            SecretVaultManager.readPage(manga.id, secretChapterId, index)
+                                ?: throw IllegalStateException("Gizli sayfa okunamadı"),
+                        )
+                    }.apply { status = Page.State.Ready }
+                }
+            }
+        }
+        // KMK <--
         val pages = downloadManager.buildPageList(source, manga, chapter.chapter.toDomainChapter()!!)
         return pages.map { page ->
             ReaderPage(page.index, page.url, page.imageUrl) {

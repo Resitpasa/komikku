@@ -55,6 +55,12 @@ class MangaRepositoryImpl(
         return handler.awaitList { mangasQueries.getReadMangaNotInLibrary(MangaMapper::mapManga) }
     }
 
+    // KMK -->
+    override suspend fun getSecretMangas(): List<Manga> {
+        return handler.awaitList { mangasQueries.getSecretMangas(MangaMapper::mapManga) }
+    }
+    // KMK <--
+
     override suspend fun getLibraryManga(): List<LibraryManga> {
         return handler.awaitList { libraryViewQueries.library(MangaMapper::mapLibraryManga) }
     }
@@ -194,6 +200,10 @@ class MangaRepositoryImpl(
                     isSyncing = 0,
                     notes = value.notes,
                     memo = value.memo?.let(MemoColumnAdapter::encode),
+                    // KMK -->
+                    isSecret = value.isSecret,
+                    isAdultHidden = value.isAdultHidden,
+                    // KMK <--
                 )
             }
         }

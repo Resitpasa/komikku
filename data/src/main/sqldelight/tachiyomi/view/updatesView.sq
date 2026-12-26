@@ -23,6 +23,10 @@ LEFT JOIN excluded_scanlators
 ON mangas._id = excluded_scanlators.manga_id
 AND chapters.scanlator = excluded_scanlators.scanlator
 WHERE favorite = 1 AND source <> 6969
+-- KMK -->
+AND mangas.is_secret = 0 AND mangas.is_adult_hidden = 0
+AND chapters.is_secret = 0 AND chapters.is_adult_hidden = 0
+-- KMK <--
 AND date_fetch > date_added
 UNION
 SELECT
@@ -55,6 +59,10 @@ LEFT JOIN excluded_scanlators
 ON mangas._id = excluded_scanlators.manga_id
 AND chapters.scanlator = excluded_scanlators.scanlator
 WHERE favorite = 1 AND source = 6969
+-- KMK -->
+AND mangas.is_secret = 0 AND mangas.is_adult_hidden = 0
+AND chapters.is_secret = 0 AND chapters.is_adult_hidden = 0
+-- KMK <--
 AND date_fetch > date_added
 ORDER BY datefetch DESC;
 

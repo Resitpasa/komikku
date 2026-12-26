@@ -48,6 +48,12 @@ fun MangaToolbar(
     onClickRefresh: () -> Unit,
     onClickMigrate: (() -> Unit)?,
     onClickEditNotes: () -> Unit,
+    // KMK -->
+    isSecret: Boolean = false,
+    isAdultHidden: Boolean = false,
+    onClickToggleSecret: (() -> Unit)? = null,
+    onClickToggleAdultHidden: (() -> Unit)? = null,
+    // KMK <--
     // SY -->
     onClickEditInfo: (() -> Unit)?,
     // KMK -->
@@ -190,6 +196,32 @@ fun MangaToolbar(
                             onClick = onClickEditNotes,
                         ),
                     )
+                    // KMK -->
+                    if (onClickToggleSecret != null) {
+                        add(
+                            AppBar.OverflowAction(
+                                title = stringResource(
+                                    if (isSecret) KMR.strings.secret_vault_remove else KMR.strings.secret_vault_add,
+                                ),
+                                onClick = onClickToggleSecret,
+                            ),
+                        )
+                    }
+                    if (onClickToggleAdultHidden != null) {
+                        add(
+                            AppBar.OverflowAction(
+                                title = stringResource(
+                                    if (isAdultHidden) {
+                                        KMR.strings.secret_vault_unhide_adult
+                                    } else {
+                                        KMR.strings.secret_vault_hide_adult
+                                    },
+                                ),
+                                onClick = onClickToggleAdultHidden,
+                            ),
+                        )
+                    }
+                    // KMK <--
                     // SY -->
                     if (onClickMerge != null) {
                         add(

@@ -46,6 +46,10 @@ data class Manga(
     val version: Long,
     val notes: String,
     val memo: JsonObject,
+    // KMK -->
+    val isSecret: Boolean = false,
+    val isAdultHidden: Boolean = false,
+    // KMK <--
 ) : JavaSerializable {
 
     // SY -->

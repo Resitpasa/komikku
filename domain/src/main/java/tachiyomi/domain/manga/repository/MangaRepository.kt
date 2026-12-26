@@ -20,6 +20,10 @@ interface MangaRepository {
 
     suspend fun getReadMangaNotInLibrary(): List<Manga>
 
+    // KMK -->
+    suspend fun getSecretMangas(): List<Manga>
+    // KMK <--
+
     suspend fun getLibraryManga(): List<LibraryManga>
 
     fun getLibraryMangaAsFlow(): Flow<List<LibraryManga>>

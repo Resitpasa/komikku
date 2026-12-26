@@ -167,6 +167,10 @@ fun MangaScreen(
     onEditFetchIntervalClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
     onEditNotesClicked: () -> Unit,
+    // KMK -->
+    onToggleSecret: () -> Unit,
+    onToggleAdultHidden: () -> Unit,
+    // KMK <--
     // SY -->
     onMetadataViewerClicked: () -> Unit,
     onEditInfoClicked: () -> Unit,
@@ -243,6 +247,10 @@ fun MangaScreen(
             onEditIntervalClicked = onEditFetchIntervalClicked,
             onMigrateClicked = onMigrateClicked,
             onEditNotesClicked = onEditNotesClicked,
+            // KMK -->
+            onToggleSecret = onToggleSecret,
+            onToggleAdultHidden = onToggleAdultHidden,
+            // KMK <--
             // SY -->
             onMetadataViewerClicked = onMetadataViewerClicked,
             onEditInfoClicked = onEditInfoClicked,
@@ -305,6 +313,10 @@ fun MangaScreen(
             onEditIntervalClicked = onEditFetchIntervalClicked,
             onMigrateClicked = onMigrateClicked,
             onEditNotesClicked = onEditNotesClicked,
+            // KMK -->
+            onToggleSecret = onToggleSecret,
+            onToggleAdultHidden = onToggleAdultHidden,
+            // KMK <--
             // SY -->
             onMetadataViewerClicked = onMetadataViewerClicked,
             onEditInfoClicked = onEditInfoClicked,
@@ -377,6 +389,10 @@ private fun MangaScreenSmallImpl(
     onEditIntervalClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
     onEditNotesClicked: () -> Unit,
+    // KMK -->
+    onToggleSecret: () -> Unit,
+    onToggleAdultHidden: () -> Unit,
+    // KMK <--
     // SY -->
     onMetadataViewerClicked: () -> Unit,
     onEditInfoClicked: () -> Unit,
@@ -482,6 +498,12 @@ private fun MangaScreenSmallImpl(
                 onClickRefresh = onRefresh,
                 onClickMigrate = onMigrateClicked,
                 onClickEditNotes = onEditNotesClicked,
+                // KMK -->
+                isSecret = state.manga.isSecret,
+                isAdultHidden = state.manga.isAdultHidden,
+                onClickToggleSecret = onToggleSecret,
+                onClickToggleAdultHidden = onToggleAdultHidden,
+                // KMK <--
                 // SY -->
                 onClickEditInfo = onEditInfoClicked.takeIf { state.manga.favorite },
                 // KMK -->
@@ -837,6 +859,10 @@ private fun MangaScreenLargeImpl(
     onEditIntervalClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
     onEditNotesClicked: () -> Unit,
+    // KMK -->
+    onToggleSecret: () -> Unit,
+    onToggleAdultHidden: () -> Unit,
+    // KMK <--
     // SY -->
     onMetadataViewerClicked: () -> Unit,
     onEditInfoClicked: () -> Unit,
@@ -933,6 +959,12 @@ private fun MangaScreenLargeImpl(
                 onClickRefresh = onRefresh,
                 onClickMigrate = onMigrateClicked,
                 onClickEditNotes = onEditNotesClicked,
+                // KMK -->
+                isSecret = state.manga.isSecret,
+                isAdultHidden = state.manga.isAdultHidden,
+                onClickToggleSecret = onToggleSecret,
+                onClickToggleAdultHidden = onToggleAdultHidden,
+                // KMK <--
                 onCancelActionMode = { onAllChapterSelected(false) },
                 // SY -->
                 onClickEditInfo = onEditInfoClicked.takeIf { state.manga.favorite },
@@ -1382,6 +1414,12 @@ private fun LazyListScope.sharedChapterItems(
                     onChapterSwipe = {
                         onChapterSwipe(item, it)
                     },
+                    // KMK -->
+                    chapterId = item.chapter.id,
+                    mangaId = item.chapter.mangaId,
+                    isSecret = item.chapter.isSecret,
+                    isAdultHidden = item.chapter.isAdultHidden,
+                    // KMK <--
                 )
             }
         }

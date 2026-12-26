@@ -59,6 +59,7 @@ import eu.kanade.tachiyomi.di.AppModule
 import eu.kanade.tachiyomi.di.PreferenceModule
 import eu.kanade.tachiyomi.di.SYPreferenceModule
 import eu.kanade.tachiyomi.network.NetworkHelper
+import eu.kanade.tachiyomi.secret.SecretVaultManager
 import eu.kanade.tachiyomi.ui.base.delegate.SecureActivityDelegate
 import eu.kanade.tachiyomi.util.CrashLogUtil
 import eu.kanade.tachiyomi.util.system.DeviceUtil
@@ -111,6 +112,9 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
     @SuppressLint("LaunchActivityFromNotification")
     override fun onCreate() {
         super<Application>.onCreate()
+        // KMK -->
+        SecretVaultManager.init(this)
+        // KMK <--
         patchInjekt()
         TelemetryConfig.init(
             applicationContext,
@@ -315,6 +319,9 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
     }
 
     override fun onStop(owner: LifecycleOwner) {
+        // KMK -->
+        SecretVaultManager.lock()
+        // KMK <--
         SecureActivityDelegate.onApplicationStopped()
 
         // AM (DISCORD) -->

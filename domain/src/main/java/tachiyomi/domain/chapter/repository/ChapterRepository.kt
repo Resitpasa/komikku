@@ -14,6 +14,11 @@ interface ChapterRepository {
 
     suspend fun removeChaptersWithIds(chapterIds: List<Long>)
 
+    // KMK -->
+    suspend fun getSecretChapters(): List<Chapter>
+    suspend fun getSecretChaptersByMangaId(mangaId: Long): List<Chapter>
+    // KMK <--
+
     suspend fun getChapterByMangaId(mangaId: Long, applyFilter: Boolean = false): List<Chapter>
 
     suspend fun getScanlatorsByMangaId(mangaId: Long): List<String>

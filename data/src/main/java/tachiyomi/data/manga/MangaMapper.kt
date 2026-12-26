@@ -39,6 +39,10 @@ object MangaMapper {
         isSyncing: Long,
         notes: String,
         memo: JsonObject,
+        // KMK -->
+        isSecret: Boolean = false,
+        isAdultHidden: Boolean = false,
+        // KMK <--
     ): Manga = Manga(
         id = id,
         source = source,
@@ -67,6 +71,10 @@ object MangaMapper {
         version = version,
         notes = notes,
         memo = memo,
+        // KMK -->
+        isSecret = isSecret,
+        isAdultHidden = isAdultHidden,
+        // KMK <--
     )
 
     fun mapLibraryManga(
@@ -99,6 +107,10 @@ object MangaMapper {
         isSyncing: Long,
         notes: String,
         memo: JsonObject,
+        // KMK -->
+        isSecret: Boolean = false,
+        isAdultHidden: Boolean = false,
+        // KMK <--
         totalCount: Long,
         readCount: Double,
         latestUpload: Long,
@@ -140,6 +152,10 @@ object MangaMapper {
             isSyncing,
             notes,
             memo,
+            // KMK -->
+            isSecret,
+            isAdultHidden,
+            // KMK <--
         ),
         categories = categories.split(",").map { it.toLong() },
         totalChapters = totalCount,
@@ -184,6 +200,10 @@ object MangaMapper {
         isSyncing: Long,
         notes: String,
         memo: JsonObject,
+        // KMK -->
+        isSecret: Boolean = false,
+        isAdultHidden: Boolean = false,
+        // KMK <--
         totalCount: Long,
     ): MangaWithChapterCount = MangaWithChapterCount(
         manga = mapManga(
@@ -216,6 +236,10 @@ object MangaMapper {
             isSyncing,
             notes,
             memo,
+            // KMK -->
+            isSecret,
+            isAdultHidden,
+            // KMK <--
         ),
         chapterCount = totalCount,
     )

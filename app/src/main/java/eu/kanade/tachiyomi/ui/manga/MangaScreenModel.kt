@@ -790,6 +790,28 @@ class MangaScreenModel(
 
     // Manga info - start
 
+    // KMK -->
+    fun toggleSecret() {
+        screenModelScope.launchIO {
+            val manga = successState?.manga ?: return@launchIO
+            eu.kanade.tachiyomi.secret.SecretVaultCoordinator.setMangaSecret(
+                manga.id,
+                secret = !manga.isSecret,
+            )
+        }
+    }
+
+    fun toggleAdultHidden() {
+        screenModelScope.launchIO {
+            val manga = successState?.manga ?: return@launchIO
+            eu.kanade.tachiyomi.secret.SecretVaultCoordinator.setMangaSecret(
+                manga.id,
+                adultHidden = !manga.isAdultHidden,
+            )
+        }
+    }
+    // KMK <--
+
     fun toggleFavorite() {
         toggleFavorite(
             onRemoved = {

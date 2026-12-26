@@ -50,7 +50,10 @@ LEFT JOIN(
     WHERE ex_scanlator IS NULL
     GROUP BY chapters.manga_id
 ) AS C
-ON mangas._id = C.manga_id;
+ON mangas._id = C.manga_id
+-- KMK -->
+WHERE mangas.is_secret = 0 AND mangas.is_adult_hidden = 0
+AND chapters.is_secret = 0 AND chapters.is_adult_hidden = 0;
 -- KMK <--
 
 history:

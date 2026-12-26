@@ -8,6 +8,7 @@ import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.databinding.DownloadListBinding
+import eu.kanade.tachiyomi.secret.SecretVaultCoordinator
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.ui.manga.MangaScreen
 import kotlinx.coroutines.Job
@@ -130,7 +131,9 @@ class DownloadQueueScreenModel(
         screenModelScope.launch {
             downloadManager.queueState
                 .map { downloads ->
-                    downloads
+                    // KMK -->
+                    downloads.filterNot { SecretVaultCoordinator.isSecret(it.chapter) || SecretVaultCoordinator.isHidden(it.manga) }
+                        // KMK <--
                         .groupBy { it.source }
                         .map { entry ->
                             DownloadHeaderItem(entry.key.id, entry.key.name, entry.value.size).apply {

@@ -248,4 +248,13 @@
     <string name="pref_discord_show_download_button_summary">Displays a button to download the app</string>
     <string name="pref_discord_show_discord_button">Show Discord Button</string>
     <string name="pref_discord_show_discord_button_summary">Displays a button to join the Discord server</string>
+    <!-- KMK: Gizli Kasa -->
+    <string name="secret_vault_title">Gizli Kasa (18+ / Özel Kasa)</string>
+    <string name="secret_vault_add">Gizli Kasa'ya ekle</string>
+    <string name="secret_vault_remove">Gizli Kasa'dan çıkar</string>
+    <string name="secret_vault_hide_adult">18+ olarak gizle</string>
+    <string name="secret_vault_unhide_adult">18+ gizlemeyi kaldır</string>
+    <string name="secret_vault_unlock">Gizli Kasa'yı aç</string>
+    <string name="secret_vault_locked">Gizli Kasa kilitli</string>
+    <string name="secret_vault_pin_title">Kasa PIN'i</string>
 </resources>

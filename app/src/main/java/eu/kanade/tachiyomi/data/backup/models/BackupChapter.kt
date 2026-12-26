@@ -63,6 +63,10 @@ val backupChapterMapper = {
         version: Long,
         _: Long,
         memo: JsonObject,
+        // KMK -->
+        _: Boolean,
+        _: Boolean,
+    // KMK <--
     ->
     BackupChapter(
         url = url,

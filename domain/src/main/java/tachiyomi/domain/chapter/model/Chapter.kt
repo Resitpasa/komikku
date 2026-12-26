@@ -19,6 +19,10 @@ data class Chapter(
     val lastModifiedAt: Long,
     val version: Long,
     val memo: JsonObject,
+    // KMK -->
+    val isSecret: Boolean = false,
+    val isAdultHidden: Boolean = false,
+    // KMK <--
 ) {
     val isRecognizedNumber: Boolean
         get() = chapterNumber >= 0f

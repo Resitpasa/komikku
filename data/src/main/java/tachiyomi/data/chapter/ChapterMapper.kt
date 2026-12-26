@@ -22,6 +22,10 @@ object ChapterMapper {
         @Suppress("UNUSED_PARAMETER")
         isSyncing: Long,
         memo: JsonObject,
+        // KMK -->
+        isSecret: Boolean = false,
+        isAdultHidden: Boolean = false,
+        // KMK <--
     ): Chapter = Chapter(
         id = id,
         mangaId = mangaId,
@@ -38,5 +42,9 @@ object ChapterMapper {
         lastModifiedAt = lastModifiedAt,
         version = version,
         memo = memo,
+        // KMK -->
+        isSecret = isSecret,
+        isAdultHidden = isAdultHidden,
+        // KMK <--
     )
 }

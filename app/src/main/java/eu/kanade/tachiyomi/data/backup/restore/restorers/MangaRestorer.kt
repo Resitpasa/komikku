@@ -191,6 +191,10 @@ class MangaRestorer(
                 isSyncing = 1,
                 notes = manga.notes,
                 memo = manga.memo.let(MemoColumnAdapter::encode),
+                // KMK -->
+                isSecret = manga.isSecret,
+                isAdultHidden = manga.isAdultHidden,
+                // KMK <--
             )
         }
         return manga
@@ -321,6 +325,10 @@ class MangaRestorer(
                     version = chapter.version,
                     isSyncing = 1,
                     memo = chapter.memo.let(MemoColumnAdapter::encode),
+                    // KMK -->
+                    isSecret = chapter.isSecret,
+                    isAdultHidden = chapter.isAdultHidden,
+                    // KMK <--
                 )
             }
         }

@@ -1,0 +1,6 @@
+-- KMK -->
+ALTER TABLE mangas ADD COLUMN is_secret INTEGER AS Boolean NOT NULL DEFAULT 0;
+ALTER TABLE mangas ADD COLUMN is_adult_hidden INTEGER AS Boolean NOT NULL DEFAULT 0;
+ALTER TABLE chapters ADD COLUMN is_secret INTEGER AS Boolean NOT NULL DEFAULT 0;
+ALTER TABLE chapters ADD COLUMN is_adult_hidden INTEGER AS Boolean NOT NULL DEFAULT 0;
+-- KMK <--

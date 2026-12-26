@@ -21,6 +21,7 @@ import eu.kanade.tachiyomi.data.backup.models.BackupPreference
 import eu.kanade.tachiyomi.data.backup.models.BackupSavedSearch
 import eu.kanade.tachiyomi.data.backup.models.BackupSource
 import eu.kanade.tachiyomi.data.backup.models.BackupSourcePreferences
+import eu.kanade.tachiyomi.secret.SecretVaultCoordinator
 import kotlinx.serialization.protobuf.ProtoBuf
 import logcat.LogPriority
 import okio.buffer
@@ -152,7 +153,9 @@ class BackupCreator(
     suspend fun backupMangas(mangas: List<Manga>, options: BackupOptions): List<BackupManga> {
         if (!options.libraryEntries) return emptyList()
 
-        return mangaBackupCreator(mangas, options)
+        // KMK -->
+        return mangaBackupCreator(SecretVaultCoordinator.filterMangas(mangas), options)
+        // KMK <--
     }
 
     fun backupSources(mangas: List<BackupManga>): List<BackupSource> {

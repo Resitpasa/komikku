@@ -9,6 +9,7 @@ import eu.kanade.tachiyomi.data.cache.ChapterCache
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.data.library.LibraryUpdateNotifier
 import eu.kanade.tachiyomi.data.notification.NotificationHandler
+import eu.kanade.tachiyomi.secret.SecretVaultManager
 import eu.kanade.tachiyomi.source.UnmeteredSource
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.online.HttpSource
@@ -429,6 +430,27 @@ class Downloader(
                 download.status = Download.State.ERROR
                 return
             }
+
+            // KMK -->
+            val isSecretChapter = download.chapter.isSecret ||
+                download.chapter.isAdultHidden ||
+                download.manga.isSecret ||
+                download.manga.isAdultHidden
+            if (isSecretChapter) {
+                val imageFiles = tmpDir.listFiles().orEmpty()
+                    .filter { it.isFile && ImageUtil.isImage(it.name) { it.openInputStream() } }
+                    .sortedBy { it.name }
+                imageFiles.forEachIndexed { index, file ->
+                    SecretVaultManager.writePage(
+                        download.manga.id,
+                        download.chapter.id,
+                        index,
+                        file.openInputStream().use { it.readBytes() },
+                    )
+                    file.delete()
+                }
+            }
+            // KMK <--
 
             createComicInfoFile(
                 tmpDir,

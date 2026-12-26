@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,7 +35,10 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.components.DropdownMenu
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.download.model.Download
+import eu.kanade.tachiyomi.secret.SecretVaultCoordinator
+import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.kmk.KMR
 import tachiyomi.presentation.core.components.material.IconButtonTokens
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.secondaryItemAlpha
@@ -53,6 +57,12 @@ fun ChapterDownloadIndicator(
     downloadProgressProvider: () -> Int,
     onClick: (ChapterDownloadAction) -> Unit,
     modifier: Modifier = Modifier,
+    // KMK -->
+    chapterId: Long = -1L,
+    mangaId: Long = -1L,
+    isSecret: Boolean = false,
+    isAdultHidden: Boolean = false,
+    // KMK <--
 ) {
     when (val downloadState = downloadStateProvider()) {
         Download.State.NOT_DOWNLOADED -> NotDownloadedIndicator(
@@ -66,11 +76,23 @@ fun ChapterDownloadIndicator(
             downloadState = downloadState,
             downloadProgressProvider = downloadProgressProvider,
             onClick = onClick,
+            // KMK -->
+            chapterId = chapterId,
+            mangaId = mangaId,
+            isSecret = isSecret,
+            isAdultHidden = isAdultHidden,
+            // KMK <--
         )
         Download.State.DOWNLOADED -> DownloadedIndicator(
             enabled = enabled,
             modifier = modifier,
             onClick = onClick,
+            // KMK -->
+            chapterId = chapterId,
+            mangaId = mangaId,
+            isSecret = isSecret,
+            isAdultHidden = isAdultHidden,
+            // KMK <--
         )
         Download.State.ERROR -> ErrorIndicator(
             enabled = enabled,
@@ -114,6 +136,12 @@ private fun DownloadingIndicator(
     downloadProgressProvider: () -> Int,
     onClick: (ChapterDownloadAction) -> Unit,
     modifier: Modifier = Modifier,
+    // KMK -->
+    chapterId: Long,
+    mangaId: Long,
+    isSecret: Boolean,
+    isAdultHidden: Boolean,
+    // KMK <--
 ) {
     var isMenuExpanded by remember { mutableStateOf(false) }
     Box(
@@ -177,6 +205,15 @@ private fun DownloadingIndicator(
                     isMenuExpanded = false
                 },
             )
+            // KMK -->
+            SecretVaultDropdownItems(
+                chapterId = chapterId,
+                mangaId = mangaId,
+                isSecret = isSecret,
+                isAdultHidden = isAdultHidden,
+                onDone = { isMenuExpanded = false },
+            )
+            // KMK <--
         }
         Icon(
             imageVector = Icons.Outlined.ArrowDownward,
@@ -192,6 +229,12 @@ private fun DownloadedIndicator(
     enabled: Boolean,
     modifier: Modifier = Modifier,
     onClick: (ChapterDownloadAction) -> Unit,
+    // KMK -->
+    chapterId: Long,
+    mangaId: Long,
+    isSecret: Boolean,
+    isAdultHidden: Boolean,
+    // KMK <--
 ) {
     var isMenuExpanded by remember { mutableStateOf(false) }
     Box(
@@ -219,6 +262,15 @@ private fun DownloadedIndicator(
                     isMenuExpanded = false
                 },
             )
+            // KMK -->
+            SecretVaultDropdownItems(
+                chapterId = chapterId,
+                mangaId = mangaId,
+                isSecret = isSecret,
+                isAdultHidden = isAdultHidden,
+                onDone = { isMenuExpanded = false },
+            )
+            // KMK <--
         }
     }
 }
@@ -280,3 +332,52 @@ private val IndicatorModifier = Modifier
     .padding(IndicatorPadding)
 private val ArrowModifier = Modifier
     .size(IndicatorSize - 7.dp)
+
+// KMK -->
+@Composable
+private fun SecretVaultDropdownItems(
+    chapterId: Long,
+    mangaId: Long,
+    isSecret: Boolean,
+    isAdultHidden: Boolean,
+    onDone: () -> Unit,
+) {
+    if (chapterId < 0) return
+    val scope = rememberCoroutineScope()
+    DropdownMenuItem(
+        text = {
+            Text(
+                text = stringResource(
+                    if (isSecret) KMR.strings.secret_vault_remove else KMR.strings.secret_vault_add,
+                ),
+            )
+        },
+        onClick = {
+            scope.launch {
+                SecretVaultCoordinator.setChapterSecret(chapterId, secret = !isSecret)
+                SecretVaultCoordinator.setMangaSecret(mangaId, secret = !isSecret)
+                onDone()
+            }
+        },
+    )
+    DropdownMenuItem(
+        text = {
+            Text(
+                text = stringResource(
+                    if (isAdultHidden) {
+                        KMR.strings.secret_vault_unhide_adult
+                    } else {
+                        KMR.strings.secret_vault_hide_adult
+                    },
+                ),
+            )
+        },
+        onClick = {
+            scope.launch {
+                SecretVaultCoordinator.setChapterSecret(chapterId, adultHidden = !isAdultHidden)
+                onDone()
+            }
+        },
+    )
+}
+// KMK <--

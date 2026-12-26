@@ -3,6 +3,7 @@ package eu.kanade.tachiyomi.data.download
 import android.content.Context
 import com.hippo.unifile.UniFile
 import eu.kanade.tachiyomi.data.download.model.Download
+import eu.kanade.tachiyomi.secret.SecretVaultManager
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.model.Page
 import exh.log.xLogE
@@ -256,6 +257,11 @@ class DownloadManager(
 
             val (mangaDir, chapterDirs) = provider.findChapterDirs(filteredChapters, manga, source)
             chapterDirs.forEach { it.delete() }
+            // KMK -->
+            filteredChapters.forEach { chapter ->
+                SecretVaultManager.deleteChapter(manga.id, chapter.id)
+            }
+            // KMK <--
             cache.removeChapters(filteredChapters, manga)
 
             // Delete manga directory if empty

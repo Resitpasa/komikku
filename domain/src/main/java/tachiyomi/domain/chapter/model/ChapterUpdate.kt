@@ -17,6 +17,10 @@ data class ChapterUpdate(
     val scanlator: String? = null,
     val version: Long? = null,
     val memo: JsonObject? = null,
+    // KMK -->
+    val isSecret: Boolean? = null,
+    val isAdultHidden: Boolean? = null,
+    // KMK <--
 )
 
 fun Chapter.toChapterUpdate(): ChapterUpdate {
@@ -35,5 +39,9 @@ fun Chapter.toChapterUpdate(): ChapterUpdate {
         scanlator,
         version,
         memo,
+        // KMK -->
+        isSecret,
+        isAdultHidden,
+        // KMK <--
     )
 }

@@ -71,6 +71,10 @@ class ChapterRepositoryImpl(
                     version = chapterUpdate.version,
                     isSyncing = 0,
                     memo = chapterUpdate.memo?.let(MemoColumnAdapter::encode),
+                    // KMK -->
+                    isSecret = chapterUpdate.isSecret,
+                    isAdultHidden = chapterUpdate.isAdultHidden,
+                    // KMK <--
                 )
             }
         }
@@ -83,6 +87,16 @@ class ChapterRepositoryImpl(
             logcat(LogPriority.ERROR, e)
         }
     }
+
+    // KMK -->
+    override suspend fun getSecretChapters(): List<Chapter> {
+        return handler.awaitList { chaptersQueries.getSecretChapters(ChapterMapper::mapChapter) }
+    }
+
+    override suspend fun getSecretChaptersByMangaId(mangaId: Long): List<Chapter> {
+        return handler.awaitList { chaptersQueries.getSecretChaptersByMangaId(mangaId, ChapterMapper::mapChapter) }
+    }
+    // KMK <--
 
     override suspend fun getChapterByMangaId(mangaId: Long, applyFilter: Boolean): List<Chapter> {
         return handler.awaitList {
