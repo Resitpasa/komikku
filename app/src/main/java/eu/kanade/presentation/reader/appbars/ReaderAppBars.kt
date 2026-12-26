@@ -63,6 +63,9 @@ fun ReaderAppBars(
     onOpenInWebView: (() -> Unit)?,
     onOpenInBrowser: (() -> Unit)?,
     onShare: (() -> Unit)?,
+    // KMK -->
+    onCreateCoverTheme: (() -> Unit)? = null,
+    // KMK <--
 
     viewer: Viewer?,
     onNextChapter: () -> Unit,
@@ -139,6 +142,9 @@ fun ReaderAppBars(
                     onOpenInBrowser = null, // onOpenInBrowser,
                     onShare = null, // onShare,
                     // SY <--
+                    // KMK -->
+                    onCreateCoverTheme = onCreateCoverTheme,
+                    // KMK <--
                 )
                 // SY -->
                 ExhUtils(

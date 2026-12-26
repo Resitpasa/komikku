@@ -53,6 +53,7 @@ fun MangaToolbar(
     isAdultHidden: Boolean = false,
     onClickToggleSecret: (() -> Unit)? = null,
     onClickToggleAdultHidden: (() -> Unit)? = null,
+    onClickCreateCoverTheme: (() -> Unit)? = null,
     // KMK <--
     // SY -->
     onClickEditInfo: (() -> Unit)?,
@@ -218,6 +219,14 @@ fun MangaToolbar(
                                     },
                                 ),
                                 onClick = onClickToggleAdultHidden,
+                            ),
+                        )
+                    }
+                    if (onClickCreateCoverTheme != null) {
+                        add(
+                            AppBar.OverflowAction(
+                                title = stringResource(KMR.strings.cover_auto_theme_create),
+                                onClick = onClickCreateCoverTheme,
                             ),
                         )
                     }

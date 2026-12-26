@@ -170,6 +170,7 @@ fun MangaScreen(
     // KMK -->
     onToggleSecret: () -> Unit,
     onToggleAdultHidden: () -> Unit,
+    onClickCreateCoverTheme: () -> Unit,
     // KMK <--
     // SY -->
     onMetadataViewerClicked: () -> Unit,
@@ -250,6 +251,7 @@ fun MangaScreen(
             // KMK -->
             onToggleSecret = onToggleSecret,
             onToggleAdultHidden = onToggleAdultHidden,
+            onClickCreateCoverTheme = onClickCreateCoverTheme,
             // KMK <--
             // SY -->
             onMetadataViewerClicked = onMetadataViewerClicked,
@@ -316,6 +318,7 @@ fun MangaScreen(
             // KMK -->
             onToggleSecret = onToggleSecret,
             onToggleAdultHidden = onToggleAdultHidden,
+            onClickCreateCoverTheme = onClickCreateCoverTheme,
             // KMK <--
             // SY -->
             onMetadataViewerClicked = onMetadataViewerClicked,
@@ -392,6 +395,7 @@ private fun MangaScreenSmallImpl(
     // KMK -->
     onToggleSecret: () -> Unit,
     onToggleAdultHidden: () -> Unit,
+    onClickCreateCoverTheme: () -> Unit,
     // KMK <--
     // SY -->
     onMetadataViewerClicked: () -> Unit,
@@ -503,6 +507,7 @@ private fun MangaScreenSmallImpl(
                 isAdultHidden = state.manga.isAdultHidden,
                 onClickToggleSecret = onToggleSecret,
                 onClickToggleAdultHidden = onToggleAdultHidden,
+                onClickCreateCoverTheme = onClickCreateCoverTheme,
                 // KMK <--
                 // SY -->
                 onClickEditInfo = onEditInfoClicked.takeIf { state.manga.favorite },
@@ -862,6 +867,7 @@ private fun MangaScreenLargeImpl(
     // KMK -->
     onToggleSecret: () -> Unit,
     onToggleAdultHidden: () -> Unit,
+    onClickCreateCoverTheme: () -> Unit,
     // KMK <--
     // SY -->
     onMetadataViewerClicked: () -> Unit,
@@ -964,6 +970,7 @@ private fun MangaScreenLargeImpl(
                 isAdultHidden = state.manga.isAdultHidden,
                 onClickToggleSecret = onToggleSecret,
                 onClickToggleAdultHidden = onToggleAdultHidden,
+                onClickCreateCoverTheme = onClickCreateCoverTheme,
                 // KMK <--
                 onCancelActionMode = { onAllChapterSelected(false) },
                 // SY -->

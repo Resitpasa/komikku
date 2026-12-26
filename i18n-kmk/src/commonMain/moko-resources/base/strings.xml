@@ -257,4 +257,9 @@
     <string name="secret_vault_unlock">Gizli Kasa'yı aç</string>
     <string name="secret_vault_locked">Gizli Kasa kilitli</string>
     <string name="secret_vault_pin_title">Kasa PIN'i</string>
+    <!-- KMK: Kapaktan Otomatik Tema -->
+    <string name="cover_auto_theme_create">Kapaktan Tema Oluştur</string>
+    <string name="cover_auto_theme_created">Kapaktan tema oluşturuldu</string>
+    <string name="cover_auto_theme_failed">Kapak teması oluşturulamadı</string>
+    <string name="cover_auto_theme_clear">Kapak temasını kaldır</string>
 </resources>

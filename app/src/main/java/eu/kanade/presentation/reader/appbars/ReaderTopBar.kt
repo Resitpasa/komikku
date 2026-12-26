@@ -10,6 +10,7 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.kmk.KMR
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
@@ -22,6 +23,9 @@ fun ReaderTopBar(
     onOpenInWebView: (() -> Unit)?,
     onOpenInBrowser: (() -> Unit)?,
     onShare: (() -> Unit)?,
+    // KMK -->
+    onCreateCoverTheme: (() -> Unit)? = null,
+    // KMK <--
     modifier: Modifier = Modifier,
 ) {
     AppBar(
@@ -75,6 +79,16 @@ fun ReaderTopBar(
                                 ),
                             )
                         }
+                        // KMK -->
+                        onCreateCoverTheme?.let {
+                            add(
+                                AppBar.OverflowAction(
+                                    title = stringResource(KMR.strings.cover_auto_theme_create),
+                                    onClick = it,
+                                ),
+                            )
+                        }
+                        // KMK <--
                     }
                     .build(),
             )

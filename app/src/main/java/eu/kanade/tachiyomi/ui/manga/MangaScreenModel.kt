@@ -791,6 +791,18 @@ class MangaScreenModel(
     // Manga info - start
 
     // KMK -->
+    fun createCoverTheme() {
+        screenModelScope.launchIO {
+            val manga = successState?.manga ?: return@launchIO
+            val result = eu.kanade.tachiyomi.theme.CoverThemeManager.createFromManga(context, manga)
+            snackbarHostState.showSnackbar(
+                message = context.stringResource(
+                    if (result != null) KMR.strings.cover_auto_theme_created else KMR.strings.cover_auto_theme_failed,
+                ),
+            )
+        }
+    }
+
     fun toggleSecret() {
         screenModelScope.launchIO {
             val manga = successState?.manga ?: return@launchIO

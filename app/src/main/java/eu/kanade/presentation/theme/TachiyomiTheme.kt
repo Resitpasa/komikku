@@ -17,6 +17,7 @@ import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
 import eu.kanade.presentation.theme.colorscheme.CatppuccinColorScheme
 import eu.kanade.presentation.theme.colorscheme.CloudflareColorScheme
 import eu.kanade.presentation.theme.colorscheme.CottoncandyColorScheme
+import eu.kanade.presentation.theme.colorscheme.CoverAutoColorScheme
 import eu.kanade.presentation.theme.colorscheme.CustomColorScheme
 import eu.kanade.presentation.theme.colorscheme.DoomColorScheme
 import eu.kanade.presentation.theme.colorscheme.GreenAppleColorScheme
@@ -35,6 +36,7 @@ import eu.kanade.presentation.theme.colorscheme.TealTurqoiseColorScheme
 import eu.kanade.presentation.theme.colorscheme.TidalWaveColorScheme
 import eu.kanade.presentation.theme.colorscheme.YinYangColorScheme
 import eu.kanade.presentation.theme.colorscheme.YotsubaColorScheme
+import eu.kanade.tachiyomi.theme.CoverThemeManager
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
@@ -62,7 +64,12 @@ fun TachiyomiTheme(
     typography: Typography = MaterialTheme.typography,
     content: @Composable () -> Unit,
 ) {
-    if (seedColor == null) {
+    // KMK -->
+    val savedColors = CoverThemeManager.activeColors(LocalContext.current)
+    if (savedColors != null) {
+        TachiyomiTheme(appTheme, amoled, content)
+    } else if (seedColor == null) {
+        // KMK <--
         TachiyomiTheme(appTheme, amoled, content)
     } else {
         val uiPreferences = Injekt.get<UiPreferences>()
@@ -113,6 +120,15 @@ private fun getThemeColorScheme(
     isDark: Boolean,
     isAmoled: Boolean,
 ): ColorScheme {
+    // KMK -->
+    CoverThemeManager.activeColors(context)?.let { colors ->
+        return CoverAutoColorScheme(colors).getColorScheme(
+            isDark = colors.dark,
+            isAmoled = false,
+            overrideDarkSurfaceContainers = false,
+        )
+    }
+    // KMK <--
     val colorScheme = when (appTheme) {
         AppTheme.MONET -> {
             MonetColorScheme(context)

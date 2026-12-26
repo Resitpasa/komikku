@@ -89,6 +89,7 @@ import eu.kanade.tachiyomi.secret.SecretVaultCoordinator
 import eu.kanade.tachiyomi.secret.SecretVaultManager
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.online.HttpSource
+import eu.kanade.tachiyomi.theme.CoverThemeManager
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.AddToLibraryFirst
@@ -725,6 +726,9 @@ class ReaderActivity : BaseActivity() {
             onOpenInWebView = ::openChapterInWebView.takeIf { isHttpSource },
             onOpenInBrowser = ::openChapterInBrowser.takeIf { isHttpSource },
             onShare = ::shareChapter.takeIf { isHttpSource },
+            // KMK -->
+            onCreateCoverTheme = ::createCoverTheme,
+            // KMK <--
 
             viewer = state.viewer,
             onNextChapter = ::loadNextChapter,
@@ -791,6 +795,23 @@ class ReaderActivity : BaseActivity() {
     }
 
     // KMK -->
+    private fun createCoverTheme() {
+        val manga = viewModel.state.value.manga ?: return
+        val coverUrl = manga.thumbnailUrl ?: return
+        lifecycleScope.launchIO {
+            val result = CoverThemeManager.createFromCoverUrl(this@ReaderActivity, manga.id, coverUrl)
+            withUIContext {
+                toast(
+                    if (result != null) {
+                        stringResource(KMR.strings.cover_auto_theme_created)
+                    } else {
+                        stringResource(KMR.strings.cover_auto_theme_failed)
+                    },
+                )
+            }
+        }
+    }
+
     @Composable
     private fun seedColorState(): ComposeColor? {
         val state by viewModel.state.collectAsState()

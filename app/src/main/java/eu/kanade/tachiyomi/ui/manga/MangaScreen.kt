@@ -398,6 +398,7 @@ class MangaScreen(
             // KMK -->
             onToggleSecret = screenModel::toggleSecret,
             onToggleAdultHidden = screenModel::toggleAdultHidden,
+            onClickCreateCoverTheme = screenModel::createCoverTheme,
             // KMK <--
             onMultiBookmarkClicked = screenModel::bookmarkChapters,
             onMultiMarkAsReadClicked = screenModel::markChaptersRead,
