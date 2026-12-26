@@ -262,4 +262,11 @@
     <string name="cover_auto_theme_created">Kapaktan tema oluşturuldu</string>
     <string name="cover_auto_theme_failed">Kapak teması oluşturulamadı</string>
     <string name="cover_auto_theme_clear">Kapak temasını kaldır</string>
+    <!-- KMK: Balon OCR -->
+    <string name="ocr_title">Metni Çıkar (OCR)</string>
+    <string name="ocr_balloon_number">Balon %1$d</string>
+    <string name="ocr_close">Kapat</string>
+    <string name="ocr_copied">Balon metni kopyalandı</string>
+    <string name="ocr_processing">Metin çıkarılıyor…</string>
+    <string name="ocr_translate">Çevir</string>
 </resources>

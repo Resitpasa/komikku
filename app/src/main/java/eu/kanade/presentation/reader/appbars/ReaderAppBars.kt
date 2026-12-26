@@ -65,6 +65,7 @@ fun ReaderAppBars(
     onShare: (() -> Unit)?,
     // KMK -->
     onCreateCoverTheme: (() -> Unit)? = null,
+    onCreateExtractOcr: (() -> Unit)? = null,
     // KMK <--
 
     viewer: Viewer?,
@@ -144,6 +145,7 @@ fun ReaderAppBars(
                     // SY <--
                     // KMK -->
                     onCreateCoverTheme = onCreateCoverTheme,
+                    onCreateExtractOcr = onCreateExtractOcr,
                     // KMK <--
                 )
                 // SY -->

@@ -297,6 +297,7 @@ dependencies {
 
     // KMK -->
     implementation(libs.androidx.palette)
+    implementation(libs.mlkit.text.recognition)
     implementation(libs.haze)
     implementation(libs.composeColorPicker)
     implementation(projects.flagkit)

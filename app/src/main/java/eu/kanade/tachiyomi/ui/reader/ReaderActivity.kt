@@ -85,6 +85,8 @@ import eu.kanade.tachiyomi.data.database.models.toDomainChapter
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.databinding.ReaderActivityBinding
+import eu.kanade.tachiyomi.ocr.BalonOcrManager
+import eu.kanade.tachiyomi.ocr.OcrResultDialog
 import eu.kanade.tachiyomi.secret.SecretVaultCoordinator
 import eu.kanade.tachiyomi.secret.SecretVaultManager
 import eu.kanade.tachiyomi.source.model.Page
@@ -174,6 +176,11 @@ class ReaderActivity : BaseActivity() {
 
     // KMK -->
     val themeCoverBased = Injekt.get<UiPreferences>().themeCoverBased.get()
+
+    // KMK -->
+    private var ocrResult by mutableStateOf<BalonOcrManager.OcrResult?>(null)
+    private var ocrBusy by mutableStateOf(false)
+    // KMK <--
     // KMK <--
 
     // AM (CONNECTIONS) -->
@@ -530,6 +537,16 @@ class ReaderActivity : BaseActivity() {
                 null -> {}
             }
         }
+
+        // KMK -->
+        ocrResult?.let { result ->
+            OcrResultDialog(
+                result = result,
+                onDismissRequest = { ocrResult = null },
+                onBalloonClick = { balloon -> onOcrBalloonClick(balloon) },
+            )
+        }
+        // KMK <--
     }
 
     /**
@@ -728,6 +745,7 @@ class ReaderActivity : BaseActivity() {
             onShare = ::shareChapter.takeIf { isHttpSource },
             // KMK -->
             onCreateCoverTheme = ::createCoverTheme,
+            onCreateExtractOcr = ::runOcr,
             // KMK <--
 
             viewer = state.viewer,
@@ -795,6 +813,52 @@ class ReaderActivity : BaseActivity() {
     }
 
     // KMK -->
+    private fun runOcr() {
+        if (ocrBusy) return
+        val state = viewModel.state.value
+        val manga = state.manga ?: return
+        val pageIndex = state.currentPage - 1
+        val page = state.viewerChapters?.currChapter?.pages?.getOrNull(pageIndex)
+        val stream = page?.stream ?: run {
+            ocrResult = BalonOcrManager.OcrResult(emptyList(), "Sayfa görseli hazır değil.")
+            return
+        }
+        val chapterId = state.currentChapter?.chapter?.id ?: -1L
+        val isSecret = manga.isSecret || manga.isAdultHidden ||
+            state.currentChapter?.chapter?.let { it.isSecret || it.isAdultHidden } == true
+        val rtl = manga.isRtl
+        ocrBusy = true
+        toast(stringResource(KMR.strings.ocr_processing))
+        lifecycleScope.launchIO {
+            val result = BalonOcrManager.recognize(
+                context = this@ReaderActivity,
+                stream = stream,
+                mangaId = manga.id,
+                chapterId = chapterId,
+                isSecret = isSecret,
+                rtl = rtl,
+            )
+            withUIContext { ocrResult = result }
+        }.invokeOnCompletion { ocrBusy = false }
+    }
+
+    private fun onOcrBalloonClick(balloon: BalonOcrManager.Balloon) {
+        copyToClipboard(balloon.text)
+        toast(stringResource(KMR.strings.ocr_copied))
+        val intent = Intent(Intent.ACTION_TRANSLATE).apply {
+            putExtra(Intent.EXTRA_TEXT, balloon.text)
+        }
+        if (intent.resolveActivity(packageManager) != null) {
+            startActivity(Intent.createChooser(intent, stringResource(KMR.strings.ocr_translate)))
+        } else {
+            val share = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, balloon.text)
+            }
+            startActivity(Intent.createChooser(share, stringResource(KMR.strings.ocr_translate)))
+        }
+    }
+
     private fun createCoverTheme() {
         val manga = viewModel.state.value.manga ?: return
         val coverUrl = manga.thumbnailUrl ?: return

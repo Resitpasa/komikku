@@ -25,6 +25,7 @@ fun ReaderTopBar(
     onShare: (() -> Unit)?,
     // KMK -->
     onCreateCoverTheme: (() -> Unit)? = null,
+    onCreateExtractOcr: (() -> Unit)? = null,
     // KMK <--
     modifier: Modifier = Modifier,
 ) {
@@ -84,6 +85,14 @@ fun ReaderTopBar(
                             add(
                                 AppBar.OverflowAction(
                                     title = stringResource(KMR.strings.cover_auto_theme_create),
+                                    onClick = it,
+                                ),
+                            )
+                        }
+                        onCreateExtractOcr?.let {
+                            add(
+                                AppBar.OverflowAction(
+                                    title = stringResource(KMR.strings.ocr_title),
                                     onClick = it,
                                 ),
                             )
